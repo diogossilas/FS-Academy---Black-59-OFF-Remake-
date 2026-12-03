@@ -1,0 +1,80 @@
+import React from 'react';
+import { Award, Shield } from 'lucide-react';
+
+export const Instructor: React.FC = () => {
+  return (
+    <section id="sobre" className="py-24 bg-gradient-to-b from-black via-zinc-950 to-black relative">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          
+          {/* Instructor Photo */}
+          <div className="lg:col-span-5 relative">
+            <div className="absolute -inset-4 bg-gradient-to-r from-purple-600/30 to-purple-900/30 rounded-sm blur-2xl opacity-70 pointer-events-none" />
+            <div className="relative rounded-sm overflow-hidden border border-purple-500/30 shadow-2xl bg-zinc-900 aspect-[3/4]">
+              <img
+                src="/assets/aistudio/image_2b103564.png"
+                alt="Francielle Santana"
+                className="w-full h-full object-cover object-top"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
+              <div className="absolute bottom-6 left-6 right-6">
+                <span className="text-xs uppercase tracking-widest text-purple-400 font-bold block mb-1">Fundadora & Instrutora Chefe</span>
+                <h3 className="text-2xl font-extrabold text-white">Francielle Santana</h3>
+              </div>
+            </div>
+          </div>
+
+          {/* Instructor Bio */}
+          <div className="lg:col-span-7">
+            <div className="inline-block px-4 py-1.5 rounded-sm bg-purple-950/60 border border-purple-800/60 text-purple-300 text-xs md:text-sm font-semibold tracking-widest uppercase mb-6">
+              QUEM CONDUZ A ACADEMY
+            </div>
+
+            <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight mb-6">
+              Francielle Santana
+            </h2>
+
+            <p className="text-zinc-300 text-base sm:text-lg leading-relaxed mb-6">
+              Especialista em linguagem corporal e análise comportamental humana. Formada em Direito e Perícia Forense, com atuação focada em forenses comportamentais e comunicação de alta precisão.
+            </p>
+
+            <p className="text-zinc-400 text-base leading-relaxed mb-8">
+              A FS Academy traduz esse rigor técnico em uma experiência prática para a sua vida real. Nossa missão é elevar o padrão de percepção, negociação e presença dos nossos alunos no Brasil e no mundo.
+            </p>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="flex items-start gap-3 p-4 rounded-sm bg-zinc-900/60 border border-zinc-800">
+                <div className="w-8 h-8 rounded-sm bg-purple-950 flex items-center justify-center text-purple-400 shrink-0 mt-0.5">
+                  <Shield className="w-4 h-4" />
+                </div>
+                <div>
+                  <h4 className="text-white font-bold text-sm mb-1">Perícia Forense</h4>
+                  <p className="text-xs text-zinc-400">Métodos científicos de decodificação de microexpressões e contexto.</p>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-3 p-4 rounded-sm bg-zinc-900/60 border border-zinc-800">
+                <div className="w-8 h-8 rounded-sm bg-purple-950 flex items-center justify-center text-purple-400 shrink-0 mt-0.5">
+                  <Award className="w-4 h-4" />
+                </div>
+                <div>
+                  <h4 className="text-white font-bold text-sm mb-1">Alta Precisão</h4>
+                  <p className="text-xs text-zinc-400">Abordagem prática voltada para resultados reais em interações sociais.</p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      {/* Horizontal Line divider */}
+      <div className="max-w-7xl mx-auto px-4 mt-24">
+        <div className="w-full h-[1px] bg-gradient-to-r from-transparent via-zinc-800 to-transparent" />
+      </div>
+    </section>
+  );
+};

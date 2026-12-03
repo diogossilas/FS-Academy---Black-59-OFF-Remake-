@@ -1,0 +1,6 @@
+{
+  "name": "FS Academy • Black Friday 59% OFF",
+  "description": "Plataforma oficial da FS Academy de análise comportamental, microexpressões e desenvolvimento de presença e atração.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
