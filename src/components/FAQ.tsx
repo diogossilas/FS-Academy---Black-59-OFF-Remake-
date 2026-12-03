@@ -1,8 +1,11 @@
 import React, { useState } from 'react';
 import { ChevronDown, ChevronUp } from 'lucide-react';
-import { FAQ_DATA } from '../data/faqs';
+import { getFAQs } from '../data/faqs';
+import { useLanguage } from '../context/LanguageContext';
 
 export const FAQ: React.FC = () => {
+  const { lang, t } = useLanguage();
+  const faqData = getFAQs(lang);
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   const toggle = (idx: number) => {
@@ -15,15 +18,15 @@ export const FAQ: React.FC = () => {
         
         <div className="text-center mb-16">
           <div className="inline-block px-4 py-1.5 rounded-sm bg-purple-950/60 border border-purple-800/60 text-purple-300 text-xs md:text-sm font-semibold tracking-widest uppercase mb-4">
-            ESCLARECIMENTOS
+            {t('ESCLARECIMENTOS', 'CLARIFICATIONS')}
           </div>
           <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
-            Dúvidas Frequentes
+            {t('Dúvidas Frequentes', 'Frequently Asked Questions')}
           </h2>
         </div>
 
         <div className="space-y-4">
-          {FAQ_DATA.map((item, idx) => {
+          {faqData.map((item, idx) => {
             const isOpen = openIndex === idx;
             return (
               <div

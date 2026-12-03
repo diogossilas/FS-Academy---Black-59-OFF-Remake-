@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { X, ShieldCheck, QrCode, CreditCard, CheckCircle2, Lock } from 'lucide-react';
 import { Course } from '../types';
+import { useLanguage } from '../context/LanguageContext';
 
 interface CheckoutModalProps {
   item: Course | 'combo' | null;
@@ -8,6 +9,7 @@ interface CheckoutModalProps {
 }
 
 export const CheckoutModal: React.FC<CheckoutModalProps> = ({ item, onClose }) => {
+  const { t, ts } = useLanguage();
   const [paymentMethod, setPaymentMethod] = useState<'pix' | 'credit'>('pix');
   const [step, setStep] = useState<'form' | 'success'>('form');
   const [name, setName] = useState('');
@@ -16,14 +18,14 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({ item, onClose }) =
 
   if (!item) return null;
 
-  const itemName = item === 'combo' ? 'Combo Black Friday (3 Trilhas Completas)' : item.name;
-  const itemPrice = item === 'combo' ? 'R$ 110,00' : item.price;
-  const itemOldPrice = item === 'combo' ? 'R$ 199,90' : item.oldPrice;
+  const itemName = item === 'combo' ? t('Combo Black Friday (3 Trilhas Completas)', 'Black Friday Combo (3 Complete Tracks)') : item.name;
+  const itemPrice = item === 'combo' ? t('R$ 110,00', '$110.00') : item.price;
+  const itemOldPrice = item === 'combo' ? t('R$ 199,90', '$269.90') : item.oldPrice;
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!name || !email) {
-      alert('Por favor, preencha seu nome e e-mail.');
+      alert(t('Por favor, preencha seu nome e e-mail.', 'Please fill in your name and email.'));
       return;
     }
     setStep('success');
@@ -45,11 +47,11 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({ item, onClose }) =
           <div>
             <div className="flex items-center gap-2 text-purple-400 text-xs font-semibold uppercase tracking-widest mb-2">
               <Lock className="w-3.5 h-3.5" />
-              Checkout Seguro FS Academy
+              {t('Checkout Seguro FS Academy', 'FS Academy Secure Checkout')}
             </div>
 
-            <h3 className="text-2xl font-bold text-white mb-2">Finalizar Inscrição</h3>
-            <p className="text-zinc-400 text-sm mb-6">Preencha seus dados para garantir acesso imediato.</p>
+            <h3 className="text-2xl font-bold text-white mb-2">{t('Finalizar Inscrição', 'Complete Registration')}</h3>
+            <p className="text-zinc-400 text-sm mb-6">{t('Preencha seus dados para garantir acesso imediato.', 'Fill in your details to secure immediate access.')}</p>
 
             {/* Summary Box */}
             <div className="p-4 rounded-sm bg-zinc-900 border border-zinc-800 mb-6">
@@ -60,36 +62,44 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({ item, onClose }) =
                   <span className="text-xl font-extrabold text-purple-400">{itemPrice}</span>
                 </div>
               </div>
-              <span className="text-xs text-emerald-400 font-medium">✓ Acesso vitalício + Atualizações + Bônus</span>
+              <span className="text-xs text-emerald-400 font-medium">
+                {t('✓ Acesso vitalício + Atualizações + Bônus', '✓ Lifetime access + Updates + Bonuses')}
+              </span>
             </div>
 
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label className="block text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-1">Nome Completo</label>
+                <label className="block text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-1">
+                  {t('Nome Completo', 'Full Name')}
+                </label>
                 <input
                   type="text"
                   required
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  placeholder="Seu nome completo"
+                  placeholder={ts('Seu nome completo', 'Your full name')}
                   className="w-full px-4 py-3 rounded-sm bg-zinc-900 border border-zinc-800 text-white placeholder-zinc-600 focus:outline-none focus:border-purple-500 text-sm"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-1">E-mail Principal</label>
+                <label className="block text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-1">
+                  {t('E-mail Principal', 'Primary Email')}
+                </label>
                 <input
                   type="email"
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="seu.email@exemplo.com"
+                  placeholder="your.email@example.com"
                   className="w-full px-4 py-3 rounded-sm bg-zinc-900 border border-zinc-800 text-white placeholder-zinc-600 focus:outline-none focus:border-purple-500 text-sm"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-1">CPF</label>
+                <label className="block text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-1">
+                  {t('CPF / ID Tax Number', 'Tax ID / SSN')}
+                </label>
                 <input
                   type="text"
                   required
@@ -102,7 +112,9 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({ item, onClose }) =
 
               {/* Payment Method selector */}
               <div>
-                <label className="block text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-2">Forma de Pagamento</label>
+                <label className="block text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-2">
+                  {t('Forma de Pagamento', 'Payment Method')}
+                </label>
                 <div className="grid grid-cols-2 gap-3">
                   <button
                     type="button"
@@ -114,7 +126,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({ item, onClose }) =
                     }`}
                   >
                     <QrCode className="w-4 h-4 text-purple-400" />
-                    PIX (Aprovação Imediata)
+                    {t('PIX (Aprovação Imediata)', 'Instant Payment')}
                   </button>
 
                   <button
@@ -127,27 +139,27 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({ item, onClose }) =
                     }`}
                   >
                     <CreditCard className="w-4 h-4 text-purple-400" />
-                    Cartão de Crédito / Débito
+                    {t('Cartão de Crédito / Débito', 'Credit / Debit Card')}
                   </button>
                 </div>
               </div>
 
               {paymentMethod === 'pix' ? (
                 <div className="p-4 rounded-sm bg-zinc-900/50 border border-zinc-800 text-center text-xs text-zinc-400">
-                  <p className="mb-1 text-purple-300 font-semibold">⚡ Pagamento via PIX</p>
-                  <p>O QR Code e a chave copia-e-cola serão gerados instantaneamente após confirmar.</p>
+                  <p className="mb-1 text-purple-300 font-semibold">{t('⚡ Pagamento via PIX', '⚡ Instant Transfer')}</p>
+                  <p>{t('O QR Code e a chave copia-e-cola serão gerados instantaneamente após confirmar.', 'The QR code and copy-paste key will be generated instantly upon confirmation.')}</p>
                 </div>
               ) : (
                 <div className="space-y-3 pt-2">
                   <input
                     type="text"
-                    placeholder="Número do Cartão (0000 0000 0000 0000)"
+                    placeholder={ts('Número do Cartão (0000 0000 0000 0000)', 'Card Number (0000 0000 0000 0000)')}
                     className="w-full px-4 py-2.5 rounded-sm bg-zinc-900 border border-zinc-800 text-white text-xs"
                   />
                   <div className="grid grid-cols-2 gap-3">
                     <input
                       type="text"
-                      placeholder="MM/AA"
+                      placeholder="MM/YY"
                       className="w-full px-4 py-2.5 rounded-sm bg-zinc-900 border border-zinc-800 text-white text-xs"
                     />
                     <input
@@ -163,13 +175,13 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({ item, onClose }) =
                 type="submit"
                 className="w-full py-4 rounded-sm bg-gradient-to-r from-purple-600 to-purple-800 hover:from-purple-500 hover:to-purple-700 text-white font-bold text-base shadow-lg shadow-purple-900/50 transition-all mt-4"
               >
-                Confirmar Pagamento ({itemPrice})
+                {t('Confirmar Pagamento', 'Confirm Payment')} ({itemPrice})
               </button>
             </form>
 
             <div className="mt-4 flex items-center justify-center gap-2 text-xs text-zinc-500">
               <ShieldCheck className="w-4 h-4 text-emerald-400" />
-              <span>Ambiente 100% Seguro • Criptografia SSL de 256-bits</span>
+              <span>{t('Ambiente 100% Seguro • Criptografia SSL de 256-bits', '100% Secure Environment • 256-bit SSL Encryption')}</span>
             </div>
           </div>
         ) : (
@@ -178,18 +190,21 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({ item, onClose }) =
               <CheckCircle2 className="w-10 h-10" />
             </div>
 
-            <h3 className="text-2xl font-bold text-white mb-2">Pedido Realizado com Sucesso!</h3>
+            <h3 className="text-2xl font-bold text-white mb-2">{t('Pedido Realizado com Sucesso!', 'Order Placed Successfully!')}</h3>
             <p className="text-zinc-300 text-sm mb-6">
-              Enviamos os dados de acesso à <span className="text-purple-400 font-bold">FS Academy</span> para o e-mail <span className="text-white font-semibold">{email}</span>.
+              {t(
+                <>Enviamos os dados de acesso à <span className="text-purple-400 font-bold">FS Academy</span> para o e-mail <span className="text-white font-semibold">{email}</span>.</>,
+                <>We sent the <span className="text-purple-400 font-bold">FS Academy</span> access details to the email <span className="text-white font-semibold">{email}</span>.</>
+              )}
             </p>
 
             {paymentMethod === 'pix' && (
               <div className="p-4 rounded-sm bg-zinc-900 border border-zinc-800 mb-6 text-xs text-zinc-300">
-                <p className="font-bold text-purple-300 mb-2">Chave PIX Simulada Gerada:</p>
+                <p className="font-bold text-purple-300 mb-2">{t('Chave PIX Simulada Gerada:', 'Simulated Transfer Key Generated:')}</p>
                 <div className="bg-black p-3 rounded-sm border border-zinc-800 text-zinc-400 font-mono text-[11px] select-all mb-2">
                   00020126580014br.gov.bcb.pix...fsacademy2026safe
                 </div>
-                <p className="text-zinc-500">Escaneie no app do seu banco ou utilize o copia-e-cola.</p>
+                <p className="text-zinc-500">{t('Escaneie no app do seu banco ou utilize o copia-e-cola.', 'Scan in your banking app or use copy-and-paste.')}</p>
               </div>
             )}
 
@@ -197,7 +212,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({ item, onClose }) =
               onClick={onClose}
               className="px-8 py-3 rounded-sm bg-zinc-900 hover:bg-zinc-800 text-white font-semibold text-sm border border-zinc-700"
             >
-              Concluir e Fechar
+              {t('Concluir e Fechar', 'Finish and Close')}
             </button>
           </div>
         )}
