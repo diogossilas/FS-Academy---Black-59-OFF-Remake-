@@ -16,6 +16,7 @@ import { CheckoutModal } from './components/CheckoutModal';
 import { SyllabusModal } from './components/SyllabusModal';
 import { VideoModal } from './components/VideoModal';
 import { AuthModal } from './components/AuthModal';
+import { BodyLanguageBanner } from './components/BodyLanguageBanner';
 
 export default function App() {
   const [checkoutItem, setCheckoutItem] = useState<Course | 'combo' | null>(null);
@@ -54,6 +55,8 @@ export default function App() {
           onSelectCourse={(course) => setSyllabusCourse(course)}
           onBuyCourse={(course) => setCheckoutItem(course)}
         />
+
+        <BodyLanguageBanner />
 
         <div id="combo">
           <ComboOffer
