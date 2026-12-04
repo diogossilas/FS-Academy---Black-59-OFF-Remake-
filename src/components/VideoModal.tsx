@@ -1,5 +1,5 @@
 import React from 'react';
-import { X, Play, Sparkles } from 'lucide-react';
+import { X, Sparkles } from 'lucide-react';
 
 interface VideoModalProps {
   onClose: () => void;
@@ -25,25 +25,18 @@ export const VideoModal: React.FC<VideoModalProps> = ({ onClose, onOpenCombo }) 
         </div>
 
         <h3 className="text-2xl sm:text-3xl font-extrabold text-white mb-4">
-          A Engenharia do Comportamento Humano na Prática
+          O que faz alguém se apaixonar por você?
         </h3>
 
-        {/* Video Player Placeholder */}
-        <div className="relative aspect-video rounded-sm bg-zinc-900 border border-zinc-800 overflow-hidden flex items-center justify-center mb-6 group">
-          <div className="absolute inset-0 bg-gradient-to-br from-purple-950/40 via-black to-zinc-950" />
-          <img
-            src="https://images.unsplash.com/photo-1557804506-669a67965ba0?q=80&w=1000&auto=format&fit=crop"
-            alt="Presentation background"
-            className="w-full h-full object-cover opacity-40 group-hover:scale-105 transition-transform duration-700"
+        {/* YouTube Iframe Player */}
+        <div className="relative aspect-video rounded-sm bg-zinc-900 border border-zinc-800 overflow-hidden mb-6 shadow-xl">
+          <iframe
+            src="https://www.youtube.com/embed/iUxw7YYdIUE?autoplay=1"
+            title="O que faz alguém se apaixonar por você?"
+            className="w-full h-full border-0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowFullScreen
           />
-          <div className="absolute inset-0 flex items-center justify-center">
-            <div className="w-20 h-20 rounded-sm bg-purple-600 hover:bg-purple-500 text-white flex items-center justify-center shadow-2xl shadow-purple-900/80 cursor-pointer transform hover:scale-110 transition-transform">
-              <Play className="w-8 h-8 fill-white ml-1" />
-            </div>
-          </div>
-          <div className="absolute bottom-4 left-4 right-4 text-center text-xs text-zinc-300 bg-black/60 backdrop-blur-md py-2 rounded-sm border border-zinc-800">
-            Apresentação conduzida por Francielle Santana • Duração: 12m 40s
-          </div>
         </div>
 
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4">

@@ -49,7 +49,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenVideo, onExplore }) => {
             <div className="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center">
               <Play className="w-4 h-4 text-white fill-white ml-0.5" />
             </div>
-            {t('Quero assistir à apresentação', 'I want to watch the presentation')}
+            {t('Quero assistir à prévia', 'I want to watch the preview')}
           </button>
 
           <button

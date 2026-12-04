@@ -31,6 +31,18 @@ export default function App() {
     }
   };
 
+  const handleCloseCheckout = async () => {
+    // Asynchronous function to close checkout modal and scroll to "Quem conduz a Academy" (#sobre)
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    setCheckoutItem(null);
+    setTimeout(() => {
+      const el = document.getElementById('sobre');
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth' });
+      }
+    }, 100);
+  };
+
   return (
     <div className="min-h-screen bg-black text-white font-['Plus_Jakarta_Sans',sans-serif] selection:bg-purple-600 selection:text-white">
       {/* Navigation Header */}
@@ -95,7 +107,7 @@ export default function App() {
       {checkoutItem && (
         <CheckoutModal
           item={checkoutItem}
-          onClose={() => setCheckoutItem(null)}
+          onClose={handleCloseCheckout}
         />
       )}
 
