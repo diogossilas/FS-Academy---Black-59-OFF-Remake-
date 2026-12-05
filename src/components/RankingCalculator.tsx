@@ -4,12 +4,14 @@ import { useLanguage } from '../context/LanguageContext';
 
 export const RankingCalculator: React.FC = () => {
   const { t, lang } = useLanguage();
-  const [studyHours, setStudyHours] = useState(8);
-  const [exercises, setExercises] = useState(12);
-  const [cases, setCases] = useState(5);
+  const [studyHours, setStudyHours] = useState(10);
+  const [completedLessons, setCompletedLessons] = useState(15);
+  const [ratingScore, setRatingScore] = useState(9);
+  const [commentsCount, setCommentsCount] = useState(5);
 
-  // Calculate simulated points
-  const totalPoints = studyHours * 125 + exercises * 50 + cases * 200;
+  // Calculate simulated points with fixed evaluation submission bonus (independent of rating 1-10)
+  const evaluationBonus = 150;
+  const totalPoints = studyHours * 100 + completedLessons * 40 + evaluationBonus + commentsCount * 80;
   
   // Estimate rank position based on points
   let rankPosition = Math.max(1, Math.floor(1450 - totalPoints / 4));
@@ -17,7 +19,6 @@ export const RankingCalculator: React.FC = () => {
 
   let tier = lang === 'en' ? 'Observing Beginner' : 'Iniciante Observador';
   let badgeColor = 'bg-zinc-800 text-zinc-300 border-zinc-700';
-  let prizeEligible = false;
 
   if (totalPoints > 1500) {
     tier = lang === 'en' ? 'Junior Analyst' : 'Analista Júnior';
@@ -26,12 +27,10 @@ export const RankingCalculator: React.FC = () => {
   if (totalPoints > 2800) {
     tier = lang === 'en' ? 'Behavioral Expert' : 'Perito Comportamental';
     badgeColor = 'bg-indigo-950 text-indigo-300 border-indigo-800';
-    prizeEligible = true;
   }
   if (totalPoints > 4500) {
     tier = lang === 'en' ? 'FS Academy Elite (TOP 1)' : 'Elite FS Academy (TOP 1)';
     badgeColor = 'bg-gradient-to-r from-amber-500 to-amber-700 text-white border-amber-400';
-    prizeEligible = true;
   }
 
   return (
@@ -44,12 +43,12 @@ export const RankingCalculator: React.FC = () => {
             {t('RECONHECIMENTO DE DESEMPENHO', 'PERFORMANCE RECOGNITION')}
           </div>
           <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight mb-4">
-            {t('Estude. Pratique. Evolua. E seja recompensado por isso.', 'Study. Practice. Evolve. And get rewarded for it.')}
+            {t('Estude, pratique, evolua e seja recompensado por seu mérito.', 'Study, practice, evolve, and be rewarded for your merit.')}
           </h2>
           <p className="text-zinc-400 text-base sm:text-lg">
             {t(
-              'O Ranking FS Academy transforma sua evolução em uma jornada contínua. Prêmios em dinheiro mensais para o TOP 1 de cada trilha.',
-              'The FS Academy Ranking transforms your evolution into a continuous journey. Monthly cash prizes for the TOP 1 of each track.'
+              'O ranking da FS Academy transforma sua evolução em uma jornada contínua, destacando o empenho e a dedicação de cada aluno.',
+              'The FS Academy ranking transforms your evolution into a continuous journey, highlighting the dedication of each student.'
             )}
           </p>
         </div>
@@ -65,62 +64,84 @@ export const RankingCalculator: React.FC = () => {
             </h3>
             <p className="text-sm text-zinc-400">
               {t(
-                'Ajuste suas métricas de dedicação semanal para projetar sua posição no ranking nacional da FS Academy:',
-                'Adjust your weekly dedication metrics to project your position in the national FS Academy ranking:'
+                'Ajuste suas métricas de dedicação e desempenho para projetar sua posição no ranking acadêmico:',
+                'Adjust your dedication and performance metrics to project your position in the academic ranking:'
               )}
             </p>
 
-            {/* Slider 1: Study hours */}
+            {/* Metric 1: Study hours & Completed lessons */}
             <div className="space-y-2">
               <div className="flex justify-between text-sm font-medium">
-                <span className="text-zinc-300">{t('Horas de Estudo por Semana', 'Study Hours per Week')}</span>
-                <span className="text-purple-400 font-bold">{studyHours}h / {t('semana', 'week')}</span>
+                <span className="text-zinc-300">{t('Horas de Estudo por Semana / Aulas Concluídas', 'Study Hours per Week / Completed Lessons')}</span>
+                <span className="text-purple-400 font-bold">{studyHours}h / {completedLessons} {t('aulas', 'lessons')}</span>
+              </div>
+              <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <span className="text-[11px] text-zinc-500 block mb-1">{t('Horas semanais', 'Weekly hours')} ({studyHours}h)</span>
+                  <input
+                    type="range"
+                    min="2"
+                    max="30"
+                    value={studyHours}
+                    onChange={(e) => setStudyHours(Number(e.target.value))}
+                    className="w-full h-2 bg-zinc-800 rounded-sm appearance-none cursor-pointer accent-purple-600"
+                  />
+                </div>
+                <div>
+                  <span className="text-[11px] text-zinc-500 block mb-1">{t('Aulas concluídas', 'Completed lessons')} ({completedLessons})</span>
+                  <input
+                    type="range"
+                    min="0"
+                    max="50"
+                    value={completedLessons}
+                    onChange={(e) => setCompletedLessons(Number(e.target.value))}
+                    className="w-full h-2 bg-zinc-800 rounded-sm appearance-none cursor-pointer accent-purple-600"
+                  />
+                </div>
+              </div>
+            </div>
+
+            {/* Metric 2: Ratings 1-10 & Recommendation */}
+            <div className="space-y-2">
+              <div className="flex justify-between text-sm font-medium">
+                <span className="text-zinc-300">{t('Avaliações (1 a 10) e Grau de Recomendação', 'Ratings (1 - 10) & Recommendation Score')}</span>
+                <span className="text-purple-400 font-bold">{ratingScore} / 10</span>
               </div>
               <input
                 type="range"
-                min="2"
-                max="25"
-                value={studyHours}
-                onChange={(e) => setStudyHours(Number(e.target.value))}
+                min="1"
+                max="10"
+                value={ratingScore}
+                onChange={(e) => setRatingScore(Number(e.target.value))}
                 className="w-full h-2 bg-zinc-800 rounded-sm appearance-none cursor-pointer accent-purple-600"
               />
+              <span className="text-[11px] text-zinc-500 block">
+                {t('Avaliação média atribuída aos módulos e grau de recomendação das aulas.', 'Average rating assigned to modules and class recommendation score.')}
+              </span>
             </div>
 
-            {/* Slider 2: Exercises */}
+            {/* Metric 3: Comments */}
             <div className="space-y-2">
               <div className="flex justify-between text-sm font-medium">
-                <span className="text-zinc-300">{t('Exercícios Práticos Resolvidos', 'Practical Exercises Solved')}</span>
-                <span className="text-purple-400 font-bold">{exercises} {t('exercícios', 'exercises')}</span>
+                <span className="text-zinc-300">{t('Comentários e Interações Acadêmicas', 'Comments & Academic Interactions')}</span>
+                <span className="text-purple-400 font-bold">{commentsCount} {t('comentários', 'comments')}</span>
               </div>
               <input
                 type="range"
                 min="0"
                 max="30"
-                value={exercises}
-                onChange={(e) => setExercises(Number(e.target.value))}
+                value={commentsCount}
+                onChange={(e) => setCommentsCount(Number(e.target.value))}
                 className="w-full h-2 bg-zinc-800 rounded-sm appearance-none cursor-pointer accent-purple-600"
               />
-            </div>
-
-            {/* Slider 3: Cases */}
-            <div className="space-y-2">
-              <div className="flex justify-between text-sm font-medium">
-                <span className="text-zinc-300">{t('Casos Forenses Simulados Analisados', 'Simulated Forensic Cases Analyzed')}</span>
-                <span className="text-purple-400 font-bold">{cases} {t('casos', 'cases')}</span>
-              </div>
-              <input
-                type="range"
-                min="0"
-                max="15"
-                value={cases}
-                onChange={(e) => setCases(Number(e.target.value))}
-                className="w-full h-2 bg-zinc-800 rounded-sm appearance-none cursor-pointer accent-purple-600"
-              />
+              <span className="text-[11px] text-zinc-500 block">
+                {t('Participação ativa e comentários construtivos nas aulas da plataforma.', 'Active participation and constructive comments in platform lessons.')}
+              </span>
             </div>
 
             <div className="pt-2 flex items-center gap-2 text-xs text-zinc-400">
               <Sparkles className="w-4 h-4 text-purple-400" />
-              <span>{t('Prêmios mensais em dinheiro para os primeiros colocados de cada módulo.', 'Monthly cash prizes for top performers in each module.')}</span>
+              <span>{t('Plataforma oficial de progressão acadêmica com validação de desempenho em tempo real.', 'Official academic progression platform with real-time performance validation.')}</span>
             </div>
           </div>
 
@@ -148,11 +169,9 @@ export const RankingCalculator: React.FC = () => {
                 <span className="font-bold text-white">#{rankPosition} {t('Brasil', 'Global')}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-zinc-400">{t('Elegível ao Prêmio Mensal:', 'Monthly Prize Eligible:')}</span>
-                <span className={`font-bold ${prizeEligible ? 'text-emerald-400 font-bold' : 'text-zinc-400'}`}>
-                  {prizeEligible 
-                    ? t('Sim (R$ 1.500,00)', 'Yes ($350.00)') 
-                    : t('Ainda não (Suba de nível)', 'Not yet (Level up)')}
+                <span className="text-zinc-400">{t('Nível Acadêmico:', 'Academic Tier:')}</span>
+                <span className="font-bold text-purple-400">
+                  {totalPoints > 3000 ? t('Avançado', 'Advanced') : totalPoints > 1500 ? t('Intermediário', 'Intermediate') : t('Iniciante', 'Beginner')}
                 </span>
               </div>
             </div>

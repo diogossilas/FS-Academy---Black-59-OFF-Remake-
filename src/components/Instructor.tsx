@@ -1,5 +1,5 @@
 import React from 'react';
-import { Award, Shield } from 'lucide-react';
+import { Award, Shield, ArrowUp } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 
 export const Instructor: React.FC = () => {
@@ -16,7 +16,7 @@ export const Instructor: React.FC = () => {
             <div className="absolute -inset-4 bg-gradient-to-r from-purple-600/30 to-purple-900/30 rounded-sm blur-2xl opacity-70 pointer-events-none" />
             <div className="relative rounded-sm overflow-hidden border border-purple-500/30 shadow-2xl bg-zinc-900 aspect-[3/4]">
               <img
-                src="/assets/aistudio/image_2b103564.png"
+                src="/assets/aistudio/image_2dead75f.png"
                 alt="Francielle Santana"
                 className="w-full h-full object-cover object-top"
               />
@@ -77,6 +77,24 @@ export const Instructor: React.FC = () => {
                     {t('Abordagem prática voltada para resultados reais em interações sociais.', 'Practical approach focused on real results in social interactions.')}
                   </p>
                 </div>
+              </div>
+
+              {/* Back to Hero / Top Button */}
+              <div className="mt-8 flex justify-center">
+                <button
+                  onClick={() => {
+                    const el = document.getElementById('hero');
+                    if (el) {
+                      el.scrollIntoView({ behavior: 'smooth' });
+                    } else {
+                      window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }
+                  }}
+                  className="group inline-flex items-center gap-2 px-6 py-3 rounded-sm bg-zinc-900 hover:bg-purple-950 border border-zinc-800 hover:border-purple-500/50 text-zinc-300 hover:text-white text-xs font-semibold uppercase tracking-widest transition-all shadow-xl"
+                >
+                  <ArrowUp className="w-4 h-4 text-purple-400 group-hover:-translate-y-1 transition-transform" />
+                  {t('Voltar ao Início', 'Back to Top')}
+                </button>
               </div>
             </div>
 
