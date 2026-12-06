@@ -16,7 +16,7 @@ export const Instructor: React.FC = () => {
             <div className="absolute -inset-4 bg-gradient-to-r from-purple-600/30 to-purple-900/30 rounded-sm blur-2xl opacity-70 pointer-events-none" />
             <div className="relative rounded-sm overflow-hidden border border-purple-500/30 shadow-2xl bg-zinc-900 aspect-[3/4]">
               <img
-                src="/assets/aistudio/image_2dead75f.png"
+                src="/assets/aistudio/image_2b103564.png"
                 alt="Francielle Santana"
                 className="w-full h-full object-cover object-top"
               />
