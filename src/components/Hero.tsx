@@ -72,7 +72,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenVideo, onExplore }) => {
           </div>
           <div className="col-span-2 md:col-span-1 flex items-center justify-center gap-2">
             <Sparkles className="w-4 h-4 text-purple-400" />
-            <span>{t('Acesso Imediato Vitalício', 'Immediate Lifetime Access')}</span>
+            <span>{t('1 Ano de Acesso', '1 Year Access')}</span>
           </div>
         </div>
 

@@ -12,8 +12,8 @@ export const getFAQs = (lang: 'pt' | 'en'): FAQItem[] => {
         answer: 'Our teaching ecosystem has dedicated channels and interactive support sections integrated into the platform. Whenever a question arises regarding microexpressions, negotiation scenarios, or context analysis, our technical team and specialized tutors respond with grounded analyses and practical guidance.'
       },
       {
-        question: 'Is access to the courses lifetime?',
-        answer: 'Yes! Once you purchase the individual course or the Black Friday Combo, you will have unlimited access to all video lessons, complementary PDF materials, and future content updates, with no monthly fees or hidden charges.'
+        question: 'How does access to the courses work and what is the guarantee?',
+        answer: 'Starting from the purchase date, you have 1 year of access to view the FS Academy courses, backed by a 7-day unconditional guarantee.'
       },
       {
         question: 'Until when is the 59% discount Black Friday promotion valid?',
@@ -40,8 +40,8 @@ export const getFAQs = (lang: 'pt' | 'en'): FAQItem[] => {
       answer: 'Nosso ecossistema de ensino possui canais dedicados e seções de suporte interativas integradas à plataforma. Sempre que surgir um questionamento sobre microexpressões, cenários de negociação ou análise de contexto, nossa equipe técnica e tutores especializados respondem com análises fundamentadas e orientações práticas.'
     },
     {
-      question: 'O acesso aos cursos é vitalício?',
-      answer: 'Sim! Uma vez adquirido o curso individual ou o Combo Black Friday, você terá acesso ilimitado a todas as videoaulas, materiais complementares em PDF e futuras atualizações de conteúdo, sem mensalidades ou taxas ocultas.'
+      question: 'Como funciona o acesso aos cursos e a garantia?',
+      answer: 'A partir da data da compra, você tem 1 ano de acesso para ver os cursos, com garantia incondicional de 7 dias e suporte técnico completo.'
     },
     {
       question: 'Até quando vale a promoção de Black Friday de 59% de desconto?',

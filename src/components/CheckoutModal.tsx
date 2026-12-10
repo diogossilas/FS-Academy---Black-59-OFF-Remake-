@@ -63,7 +63,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({ item, onClose }) =
                 </div>
               </div>
               <span className="text-xs text-emerald-400 font-medium">
-                {t('✓ Acesso vitalício + Atualizações + Bônus', '✓ Lifetime access + Updates + Bonuses')}
+                {t('✓ Acesso + Atualizações + Bônus', '✓ Lifetime access + Updates + Bonuses')}
               </span>
             </div>
 

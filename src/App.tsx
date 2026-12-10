@@ -44,15 +44,15 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-black text-white font-['Plus_Jakarta_Sans',sans-serif] selection:bg-purple-600 selection:text-white">
-      {/* Navigation Header */}
-      <Navbar
-        onOpenAuth={() => setAuthModalOpen(true)}
-        onNavigate={handleNavigate}
-      />
-
-      {/* Sticky Ticker Banner below Navbar */}
-      <MarqueeTicker />
+    <div className="min-h-screen bg-black text-white font-['Libre_Caslon_Text',serif] selection:bg-purple-600 selection:text-white">
+      {/* Sticky Header Container (Ticker + Navbar fixed together) */}
+      <div className="sticky top-0 z-50 w-full shadow-2xl">
+        <MarqueeTicker />
+        <Navbar
+          onOpenAuth={() => setAuthModalOpen(true)}
+          onNavigate={handleNavigate}
+        />
+      </div>
 
       {/* Main Content Sections */}
       <main>
