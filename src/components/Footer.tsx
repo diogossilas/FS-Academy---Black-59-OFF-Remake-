@@ -17,27 +17,17 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
         <div className="flex flex-col md:flex-row items-center justify-between gap-8 mb-12">
           
           {/* Brand */}
-          <div 
-            onClick={() => {
-              const el = document.getElementById('hero');
-              if (el) {
-                el.scrollIntoView({ behavior: 'smooth' });
-              } else {
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-              }
-            }}
-            className="flex items-center gap-3 cursor-pointer group"
-          >
+          <div className="flex items-center gap-3">
             <img
               src="/assets/aistudio/image_187bd153.png"
               alt="FS Academy Logo"
-              className="w-9 h-9 object-contain rounded-sm group-hover:scale-105 transition-transform"
+              className="w-9 h-9 object-contain rounded-sm"
             />
             <div>
-              <span className="font-bold text-lg tracking-wider text-white italic">
+              <span className="font-bold text-lg tracking-wider text-white">
                 FS <span className="text-purple-400">ACADEMY</span>
               </span>
-              <span className="block text-[10px] text-zinc-500 tracking-widest uppercase italic">
+              <span className="block text-[10px] text-zinc-500 tracking-widest uppercase">
                 {t('Comportamento & Análise', 'Behavior & Analysis')}
               </span>
             </div>
