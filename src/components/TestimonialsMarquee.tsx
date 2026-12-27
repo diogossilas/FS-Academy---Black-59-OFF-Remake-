@@ -10,71 +10,59 @@ interface Testimonial {
   rolePt: string;
   roleEn: string;
   avatar: string;
+  rating: number;
 }
 
 const testimonials: Testimonial[] = [
   {
     id: 1,
-    quotePt: "Evitei assinar um contrato desastroso no mês passado. Durante a reunião final, notei claramente a incongruência na microexpressão do meu suposto 'parceiro' quando ele tentou omitir uma cláusula de exclusividade. O curso me deu o vocabulário visual exato para proteger minha empresa a tempo.",
-    quoteEn: "I avoided signing a disastrous contract last month. During the final meeting, I clearly noticed the incongruence in my supposed 'partner's' microexpression when he tried to omit an exclusivity clause. The course gave me the exact visual vocabulary to protect my company in time.",
+    quotePt: "A plataforma é extremamente intuitiva, rápida e organizada em módulos práticos. Como empresário e fundador, utilizei o curso de microexpressões no meu dia a dia de reuniões contratuais. O conhecimento adquirido sobre leitura de base, desalinhamentos e reações involuntárias me deu o vocabulário visual exato para proteger minha empresa e evitar contratos desastrosos.",
+    quoteEn: "The platform is extremely intuitive, fast, and organized into practical modules. As an entrepreneur and founder, I used the microexpression course in my daily contract meetings. The knowledge acquired about baseline reading, misalignments, and involuntary reactions gave me the exact visual vocabulary to protect my company.",
     name: "Marcos Vinícius",
     rolePt: "Empresário & Fundador",
     roleEn: "Entrepreneur & Founder",
-    avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80"
+    avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80",
+    rating: 5
   },
   {
     id: 2,
-    quotePt: "O 'Decifre o Mentiroso' transformou a forma como lido com conversas difíceis no meu casamento. Parei de reagir por impulso e passei a enxergar o contexto real por trás das defesas emocionais, o que eliminou ruídos e discussões vazias que duravam anos.",
-    quoteEn: "Decipher the Liar transformed how I handle difficult conversations in my marriage. I stopped reacting on impulse and started seeing the real context behind emotional defenses, which eliminated noise and empty arguments that lasted for years.",
+    quotePt: "Estudar na plataforma foi uma experiência incrível, com aulas em vídeo diretas ao ponto e material de apoio excelente. Como advogada, fiz o curso para aplicar em mediações complexas. O aprendizado sobre microexpressões faciais e microgestos me deu uma clareza impressionante sobre o caso e sobre como identificar quando havia ocultação de fatos reais.",
+    quoteEn: "Studying on the platform was an incredible experience, with straight-to-the-point video lessons and excellent support material. As an attorney, I took the course to apply in complex mediations. The learning about facial microexpressions and microgestures gave me impressive clarity.",
     name: "Camila Duarte",
     rolePt: "Advogada & Aluna",
     roleEn: "Attorney & Student",
-    avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&auto=format&fit=crop&q=80"
+    avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&auto=format&fit=crop&q=80",
+    rating: 4
   },
   {
     id: 3,
-    quotePt: "Estava em vias de firmar uma sociedade comercial quando reparei em sinais clássicos de omissão e desconforto que antes passavam batidos. Pedi uma pausa estratégica, reconsiderei os termos e descobri uma tentativa deliberada de ocultar passivos. Essa formação se pagou na primeira semana de uso.",
-    quoteEn: "I was in the process of establishing a commercial partnership when I noticed classic signs of omission and discomfort that used to go unnoticed. I asked for a strategic pause, reconsidered the terms, and discovered a deliberate attempt to conceal liabilities. This training paid for itself in the first week of use.",
+    quotePt: "A interface da plataforma é impecável e os exercícios visuais são altamente imersivos. Sendo executiva de contas, utilizei a metodologia assistindo às aulas pelo celular entre uma viagem e outra. O conhecimento profundo sobre padrões comportamentais e detecção de microexpressões me permitiu identificar sinais clássicos de omissão e salvar parcerias comerciais.",
+    quoteEn: "The platform's interface is impeccable and the visual exercises are highly immersive. As an account executive, I used the methodology by watching classes on my phone. The deep knowledge about behavioral patterns and microexpression detection allowed me to identify omission signs.",
     name: "Beatriz Alencar",
     rolePt: "Executiva de Contas",
     roleEn: "Account Executive",
-    avatar: "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=150&auto=format&fit=crop&q=80"
+    avatar: "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=150&auto=format&fit=crop&q=80",
+    rating: 5
   },
   {
     id: 4,
-    quotePt: "Minha postura em mesas de negociação era o meu maior ponto cego. Depois dos módulos de presença, mudei a forma como ocupo o espaço e controlo o tom da voz. Fechei duas contas corporativas importantes simplesmente porque passei a transmitir uma segurança inegável.",
-    quoteEn: "My posture in negotiation tables was my biggest blind spot. After the presence modules, I changed how I occupy space and control my tone of voice. I closed two major corporate accounts simply because I started projecting undeniable confidence.",
+    quotePt: "A navegação pela plataforma é muito fluida, com ótima qualidade de reprodução e exemplos reais do cotidiano. Como diretor comercial, apliquei o treinamento prático de presença e microexpressões para mudar minha postura e leitura de equipe. O conhecimento sobre dinâmica não-verbal transformou minha forma de liderar e fechar negócios.",
+    quoteEn: "Platform navigation is very fluid, with great playback quality and real daily examples. As a commercial director, I applied the practical training of presence and microexpressions to change my posture and team reading. The knowledge of non-verbal dynamics transformed my leadership.",
     name: "Renato Silveira",
     rolePt: "Diretor Comercial",
     roleEn: "Commercial Director",
-    avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&auto=format&fit=crop&q=80"
+    avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&auto=format&fit=crop&q=80",
+    rating: 4
   },
   {
     id: 5,
-    quotePt: "A grande virada de chave para mim foi entender que o comportamento humano obedece a regras rígidas de contexto, e não a achismos. Consegui salvar uma parceria de negócios crucial que estava ruindo por puro desalinhamento de expectativas e falta de leitura mútua.",
-    quoteEn: "The big turning point for me was understanding that human behavior obeys rigid rules of context, not guesswork. I was able to save a crucial business partnership that was collapsing due to pure misalignment of expectations and lack of mutual reading.",
-    name: "Lucas Guimarães",
-    rolePt: "Consultor de Negócios",
-    roleEn: "Business Consultant",
-    avatar: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&auto=format&fit=crop&q=80"
-  },
-  {
-    id: 6,
-    quotePt: "Numa auditoria interna, um fornecedor tentou me convencer de que um atraso grave era culpa exclusiva da alfândega. Graças ao que aprendi sobre conjuntos comportamentais, isolei o gatilho, notei a alteração na rigidez corporal e confrontei os fatos na hora, evitando um prejuízo de mais de trinta mil reais.",
-    quoteEn: "During an internal audit, a supplier tried to convince me that a severe delay was solely the customs' fault. Thanks to what I learned about behavioral sets, I isolated the trigger, noticed the change in body rigidity, and confronted the facts on the spot, avoiding a loss of over thirty thousand reals.",
+    quotePt: "Plataforma fantástica, organizada e com suporte impecável. Utilizei os módulos de análise comportamental diariamente para estudar casos reais. O conhecimento adquirido sobre microexpressões e rigidez corporal foi fundamental no meu trabalho como gerente de operações, me permitindo desmascarar falsas desculpas de fornecedores com total precisão.",
+    quoteEn: "Fantastic platform, organized and with impeccable support. I used the behavioral analysis modules daily to study real cases. The knowledge acquired about microexpressions and body rigidity was fundamental in my work as operations manager.",
     name: "Juliana Menezes",
     rolePt: "Gerente de Operações",
     roleEn: "Operations Manager",
-    avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80"
-  },
-  {
-    id: 7,
-    quotePt: "Eu sempre me sentia invisível em reuniões de diretoria. As aulas sobre dinâmica social me ensinaram que o magnetismo não depende de falar mais alto, mas de dominar o ritmo da sala. Hoje, o ambiente se altera no instante em que eu adentro o espaço.",
-    quoteEn: "I always felt invisible in board meetings. The social dynamics classes taught me that magnetism doesn't depend on speaking louder, but on mastering the room's rhythm. Today, the environment changes the moment I step into the space.",
-    name: "Felipe Siqueira",
-    rolePt: "Gerente de Projetos",
-    roleEn: "Project Manager",
-    avatar: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=150&auto=format&fit=crop&q=80"
+    avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80",
+    rating: 5
   }
 ];
 
@@ -93,8 +81,8 @@ export const TestimonialsMarquee: React.FC = () => {
         </h2>
         <p className="text-zinc-600 mt-3 max-w-2xl mx-auto text-sm sm:text-base">
           {t(
-            'Histórias reais de quem aplicou a leitura comportamental e a análise de microexpressões em negociações, empresas e relações.',
-            'Real stories from those who applied behavioral reading and microexpression analysis in negotiations, businesses, and relationships.'
+            'Histórias reais de quem utilizou a plataforma de análise de microexpressões em negociações, empresas e relações.',
+            'Real stories from those who used the microexpression analysis platform in negotiations, businesses, and relationships.'
           )}
         </p>
       </div>
@@ -114,8 +102,11 @@ export const TestimonialsMarquee: React.FC = () => {
               <div>
                 <div className="flex items-center justify-between mb-3 sm:mb-4">
                   <div className="flex text-amber-500 gap-0.5">
-                    {[...Array(5)].map((_, i) => (
+                    {[...Array(item.rating)].map((_, i) => (
                       <Star key={i} className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-amber-400 text-amber-400" />
+                    ))}
+                    {[...Array(5 - item.rating)].map((_, i) => (
+                      <Star key={`empty-${i}`} className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-zinc-300" />
                     ))}
                   </div>
                   <Quote className="w-6 h-6 sm:w-8 sm:h-8 text-purple-600/20 group-hover:text-purple-600/40 transition-colors" />
